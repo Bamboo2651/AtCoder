@@ -8,37 +8,43 @@ const scriptPath = path.join(".vscode", "atcoder-virtual-contest.ps1");
 const contestUrl = /^https:\/\/kenkoooo\.com\/atcoder\/#\/contest\/show\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}(?:\?[^\s]*)?$/i;
 const officialUrl = /^https:\/\/atcoder\.jp\/contests\/[a-z0-9][a-z0-9_-]*(?:[/?#][^\s]*)?$/i;
 const officialId = /^[a-z0-9][a-z0-9_-]*$/i;
-const resultPrefix = "ATCODER_VIRTUAL_RESULT=";
-
-function download(workspacePath, url, folderName, outputRoot, output) {
+function runPowerShell(workspacePath, args, { prefix, errorMessage, output, timeout }) {
   return new Promise((resolve, reject) => {
-    const args = [
+    const child = spawn("powershell.exe", [
       "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-      "-File", path.join(workspacePath, scriptPath), "-Url", url, "-PassThru",
-    ];
-    if (folderName) args.push(`-FolderName:${folderName}`);
-    if (outputRoot) args.push("-OutputRoot", path.resolve(workspacePath, outputRoot));
-    const child = spawn("powershell.exe", args, { cwd: workspacePath, windowsHide: true });
+      "-File", ...args,
+    ], { cwd: workspacePath, windowsHide: true, timeout });
 
     let stdout = "";
     child.stdout.setEncoding("utf8").on("data", (chunk) => {
       stdout += chunk;
-      output.append(chunk);
+      output?.append(chunk);
     });
-    child.stderr.setEncoding("utf8").on("data", (chunk) => output.append(chunk));
+    child.stderr.setEncoding("utf8").on("data", (chunk) => output?.append(chunk));
     child.on("error", reject);
     child.on("close", (code) => {
-      const result = stdout.split(/\r?\n/).find((line) => line.startsWith(resultPrefix));
+      const result = stdout.split(/\r?\n/).find((line) => line.startsWith(prefix));
       if (code !== 0 || !result) {
-        reject(new Error("問題をダウンロードできませんでした。"));
+        reject(new Error(errorMessage));
         return;
       }
       try {
-        resolve(JSON.parse(result.slice(resultPrefix.length)));
+        resolve(JSON.parse(result.slice(prefix.length)));
       } catch (error) {
         reject(error);
       }
     });
+  });
+}
+
+function download(workspacePath, url, folderName, outputRoot, output) {
+  const args = [path.join(workspacePath, scriptPath), "-Url", url, "-PassThru"];
+  if (folderName) args.push(`-FolderName:${folderName}`);
+  if (outputRoot) args.push("-OutputRoot", path.resolve(workspacePath, outputRoot));
+  return runPowerShell(workspacePath, args, {
+    prefix: "ATCODER_VIRTUAL_RESULT=",
+    errorMessage: "問題をダウンロードできませんでした。",
+    output,
   });
 }
 
@@ -68,6 +74,12 @@ function getHtml(webview, media) {
   <p id="destination" hidden></p>
   <button id="open" type="button" class="secondary" hidden>最初の問題を開く</button>
   <button id="log" type="button" class="secondary" hidden>ログを表示</button>
+  <section id="setup">
+    <button id="check-setup" type="button" class="secondary">セットアップを確認</button>
+    <p id="setup-status" role="status" aria-live="polite" hidden></p>
+    <dl id="setup-results" hidden></dl>
+    <button id="open-setup-guide" type="button" class="secondary" hidden>セットアップ手順を開く</button>
+  </section>
   <script src="${script}"></script>
 </body>
 </html>`;
@@ -76,10 +88,14 @@ function getHtml(webview, media) {
 function activate(context) {
   const output = vscode.window.createOutputChannel("AtCoder Virtual Contest");
   const media = vscode.Uri.joinPath(context.extensionUri, "media");
+  const setupChecker = vscode.Uri.joinPath(context.extensionUri, "scripts", "check-setup.ps1").fsPath;
   let state = { phase: "idle" };
+  let setup = { phase: "idle" };
   let firstFile;
   let currentWebview;
-  const sendState = () => currentWebview?.postMessage(state);
+  const sendState = () => currentWebview?.postMessage({ ...state, setup });
+  const getWorkspaces = () => vscode.workspace.workspaceFolders?.filter(({ uri }) => uri.scheme === "file") ?? [];
+  const getAtCoderWorkspace = () => getWorkspaces().find(({ uri }) => existsSync(path.join(uri.fsPath, scriptPath)));
 
   const provider = {
     resolveWebviewView(view) {
@@ -89,6 +105,37 @@ function activate(context) {
       const listener = webview.onDidReceiveMessage(async (message) => {
         if (message.type === "ready") {
           await sendState();
+        } else if (message.type === "checkSetup" && setup.phase !== "busy") {
+          const workspace = getAtCoderWorkspace() ?? getWorkspaces()[0];
+          if (!workspace || process.platform !== "win32") {
+            setup = { phase: "error", message: "WindowsのVS CodeでAtCoderの作業フォルダを開いてください。" };
+          } else {
+            const workspacePath = workspace.uri.fsPath;
+            const guide = existsSync(path.join(workspacePath, "SETUP.md"));
+            setup = { phase: "busy", message: "環境とログイン状態を確認しています…" };
+            await sendState();
+            try {
+              const checks = await runPowerShell(workspacePath, [setupChecker, "-Workspace", workspacePath], {
+                prefix: "ATCODER_SETUP_RESULT=",
+                errorMessage: "セットアップを確認できませんでした。",
+                timeout: 45000,
+              });
+              setup = { phase: "done", checks, guide };
+            } catch (error) {
+              setup = { phase: "error", message: error.message, guide };
+            }
+          }
+          await sendState();
+        } else if (message.type === "openSetupGuide" && setup.guide) {
+          const workspace = getAtCoderWorkspace() ?? getWorkspaces()[0];
+          const guide = workspace && path.join(workspace.uri.fsPath, "SETUP.md");
+          if (guide && existsSync(guide)) {
+            try {
+              await vscode.window.showTextDocument(vscode.Uri.file(guide));
+            } catch (error) {
+              await vscode.window.showErrorMessage(`セットアップ手順を開けませんでした。 ${error.message}`);
+            }
+          }
         } else if (message.type === "log") {
           output.show();
         } else if (message.type === "open" && firstFile) {
@@ -102,9 +149,7 @@ function activate(context) {
           const url = typeof message.url === "string" ? message.url.trim() : "";
           const folderName = typeof message.folderName === "string" ? message.folderName.trim() : "";
           const outputRoot = typeof message.outputRoot === "string" ? message.outputRoot.trim() : "";
-          const workspace = vscode.workspace.workspaceFolders?.find(({ uri }) =>
-            uri.scheme === "file" && existsSync(path.join(uri.fsPath, scriptPath))
-          );
+          const workspace = getAtCoderWorkspace();
           if (!contestUrl.test(url) && !officialUrl.test(url) && !officialId.test(url)) {
             state = { phase: "error", message: "AtCoderの大会ID、またはAtCoder・AtCoder ProblemsのコンテストURLを入力してください。" };
           } else if (/[<>:"/\\|?*\x00-\x1f]|\.$/.test(folderName)

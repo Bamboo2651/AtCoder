@@ -20,6 +20,7 @@
 
 ## 使う前に確認すること
 
+- パネルの **セットアップを確認** を押すと、`acc`、Pythonテンプレート、`myenv` のPythonと `oj`、両ツールのAtCoderログイン状態を確認できる。**セットアップ手順を開く** からプロジェクトの `SETUP.md` を開ける。
 - インストールは問題とサンプルをPCに用意する操作。**参加登録と提出はブラウザ**で行う。
 - 拡張機能は、リポジトリの `.vscode/atcoder-virtual-contest.ps1`、`acc`（atcoder-cli）とPythonテンプレート、`oj`（online-judge-tools）を使う。別のPCでは、AtCoderリポジトリの `SETUP.md` に従って `setup-atcoder.ps1` を実行する。
 - 本戦の問題は公開後に取得できる。開催中に問題一覧やサンプルを取得できない場合は、ブラウザで参加登録と問題の公開状況を確認し、`SETUP.md` の「accとojにAtCoderのログイン情報を登録する」を確認する。

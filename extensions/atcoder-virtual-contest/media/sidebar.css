@@ -63,6 +63,30 @@ button.secondary:hover {
   overflow-wrap: anywhere;
 }
 
-#status[data-phase="error"] {
+#status[data-phase="error"],
+#setup-status[data-phase="error"] {
   color: var(--vscode-errorForeground);
+}
+
+#setup {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vscode-panel-border);
+}
+
+#setup-results:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 10px;
+}
+
+#setup-results dd {
+  margin: 0;
+  text-align: right;
+  color: var(--vscode-descriptionForeground);
+}
+
+#setup-results dd[data-state="missing"],
+#setup-results dd[data-state="signed-out"] {
+  color: var(--vscode-editorWarning-foreground);
 }

@@ -2,12 +2,12 @@
   "name": "atcoder-virtual-contest",
   "displayName": "AtCoder Contest Installer",
   "description": "VS CodeのサイドバーからAtCoderのコンテストを準備する非公式拡張です。",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "publisher": "local-atcoder",
   "engines": { "vscode": "^1.85.0" },
   "main": "./extension.js",
   "icon": "media/icon.png",
-  "files": ["extension.js", "media", "README.md"],
+  "files": ["extension.js", "media", "scripts", "README.md"],
   "categories": ["Other"],
   "capabilities": {
     "untrustedWorkspaces": { "supported": false }
