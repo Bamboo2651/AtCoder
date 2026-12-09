@@ -6,15 +6,19 @@ const vscode = require("vscode");
 const viewId = "atcoderVirtualContest.installer";
 const scriptPath = path.join(".vscode", "atcoder-virtual-contest.ps1");
 const contestUrl = /^https:\/\/kenkoooo\.com\/atcoder\/#\/contest\/show\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}(?:\?[^\s]*)?$/i;
+const officialUrl = /^https:\/\/atcoder\.jp\/contests\/[a-z0-9][a-z0-9_-]*(?:[/?#][^\s]*)?$/i;
+const officialId = /^[a-z0-9][a-z0-9_-]*$/i;
 const resultPrefix = "ATCODER_VIRTUAL_RESULT=";
 
-function download(workspacePath, url, filename, output) {
+function download(workspacePath, url, folderName, outputRoot, output) {
   return new Promise((resolve, reject) => {
-    const child = spawn("powershell.exe", [
+    const args = [
       "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-      "-File", path.join(workspacePath, scriptPath), "-Url", url,
-      "-SolutionFile", filename, "-PassThru",
-    ], { cwd: workspacePath, windowsHide: true });
+      "-File", path.join(workspacePath, scriptPath), "-Url", url, "-PassThru",
+    ];
+    if (folderName) args.push(`-FolderName:${folderName}`);
+    if (outputRoot) args.push("-OutputRoot", path.resolve(workspacePath, outputRoot));
+    const child = spawn("powershell.exe", args, { cwd: workspacePath, windowsHide: true });
 
     let stdout = "";
     child.stdout.setEncoding("utf8").on("data", (chunk) => {
@@ -48,17 +52,20 @@ function getHtml(webview, media) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src ${webview.cspSource};">
   <link rel="stylesheet" href="${stylesheet}">
-  <title>バーチャルコンテスト</title>
+  <title>コンテストをインストール</title>
 </head>
 <body>
   <form id="installer">
-    <label for="contest-url">コンテストのURL</label>
-    <input id="contest-url" type="url" placeholder="https://kenkoooo.com/atcoder/#/contest/show/…" spellcheck="false" required>
-    <label for="filename">保存するファイル名</label>
-    <input id="filename" type="text" value="main.py" spellcheck="false" required>
+    <label for="contest-url">コンテストのURL・大会ID</label>
+    <input id="contest-url" type="text" placeholder="https://atcoder.jp/contests/abc208" spellcheck="false" required>
+    <label for="folder-name">コンテストフォルダ名</label>
+    <input id="folder-name" type="text" placeholder="空欄ならコンテスト名" spellcheck="false">
+    <label for="output-root">保存場所</label>
+    <input id="output-root" type="text" placeholder="空欄なら現在のプロジェクト" spellcheck="false">
     <button id="install" type="submit">インストール</button>
   </form>
   <p id="status" role="status" aria-live="polite" hidden></p>
+  <p id="destination" hidden></p>
   <button id="open" type="button" class="secondary" hidden>最初の問題を開く</button>
   <button id="log" type="button" class="secondary" hidden>ログを表示</button>
   <script src="${script}"></script>
@@ -93,15 +100,16 @@ function activate(context) {
         } else if (message.type === "install" && state.phase !== "busy") {
           firstFile = undefined;
           const url = typeof message.url === "string" ? message.url.trim() : "";
-          const filename = typeof message.filename === "string" ? message.filename.trim() : "";
+          const folderName = typeof message.folderName === "string" ? message.folderName.trim() : "";
+          const outputRoot = typeof message.outputRoot === "string" ? message.outputRoot.trim() : "";
           const workspace = vscode.workspace.workspaceFolders?.find(({ uri }) =>
             uri.scheme === "file" && existsSync(path.join(uri.fsPath, scriptPath))
           );
-          if (!contestUrl.test(url)) {
-            state = { phase: "error", message: "AtCoder ProblemsのバーチャルコンテストのURLを入力してください。" };
-          } else if (!/^[^-].*\.py$/i.test(filename) || /[<>:"/\\|?*\x00-\x1f]/.test(filename)
-              || /^(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\$|CONOUT\$)\./i.test(filename)) {
-            state = { phase: "error", message: "ファイル名を main.py のように .py で終わる名前にしてください。" };
+          if (!contestUrl.test(url) && !officialUrl.test(url) && !officialId.test(url)) {
+            state = { phase: "error", message: "AtCoderの大会ID、またはAtCoder・AtCoder ProblemsのコンテストURLを入力してください。" };
+          } else if (/[<>:"/\\|?*\x00-\x1f]|\.$/.test(folderName)
+              || /^(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\$|CONOUT\$)(?:\.|$)/i.test(folderName)) {
+            state = { phase: "error", message: "コンテストフォルダ名にはパスを含めず、フォルダ名だけを入力してください。" };
           } else if (!workspace || process.platform !== "win32") {
             state = { phase: "error", message: "WindowsのVS CodeでAtCoderの作業フォルダを開いてください。" };
           } else {
@@ -109,9 +117,13 @@ function activate(context) {
             state = { phase: "busy", message: "問題とサンプルをダウンロードしています…" };
             await sendState();
             try {
-              const result = await download(workspace.uri.fsPath, url, filename, output);
+              const result = await download(workspace.uri.fsPath, url, folderName, outputRoot, output);
               firstFile = result.firstFile;
-              state = { phase: "done", message: `${result.count}問のインストールが完了しました。` };
+              state = {
+                phase: "done",
+                message: `${result.count}問のインストールが完了しました。`,
+                destination: result.folder,
+              };
             } catch (error) {
               output.appendLine(String(error));
               state = { phase: "error", message: error.message, log: true };

@@ -1,11 +1,12 @@
 {
   "name": "atcoder-virtual-contest",
-  "displayName": "AtCoder Virtual Contest",
-  "description": "VS CodeのサイドバーからAtCoder Problemsのバーチャルコンテストを準備します。",
-  "version": "0.2.1",
+  "displayName": "AtCoder Contest Installer",
+  "description": "VS CodeのサイドバーからAtCoderのコンテストを準備する非公式拡張です。",
+  "version": "0.4.2",
   "publisher": "local-atcoder",
   "engines": { "vscode": "^1.85.0" },
   "main": "./extension.js",
+  "icon": "media/icon.png",
   "files": ["extension.js", "media", "README.md"],
   "categories": ["Other"],
   "capabilities": {
@@ -14,19 +15,19 @@
   "contributes": {
     "viewsContainers": {
       "activitybar": [
-        { "id": "atcoder-virtual-contest", "title": "AtCoder", "icon": "$(symbol-numeric)" }
+        { "id": "atcoder-virtual-contest", "title": "AtCoder", "icon": "media/atcoder-sidebar.png" }
       ]
     },
     "views": {
       "atcoder-virtual-contest": [
-        { "id": "atcoderVirtualContest.installer", "name": "バーチャルコンテスト", "type": "webview", "icon": "$(symbol-numeric)" }
+        { "id": "atcoderVirtualContest.installer", "name": "コンテストをインストール", "type": "webview", "icon": "media/atcoder-sidebar.png" }
       ]
     },
     "commands": [
       {
         "command": "atcoderVirtualContest.prepare",
         "category": "AtCoder",
-        "title": "バーチャルコンテストを準備"
+        "title": "コンテストを準備"
       }
     ]
   }

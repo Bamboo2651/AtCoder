@@ -12,6 +12,8 @@ git pull
 code .
 ```
 
+左側の **AtCoder** パネルから、AtCoder本戦とバーチャルコンテストの全問をまとめて準備できます。入力例、保存場所、うまくいかないときの確認は[拡張機能の使い方と注意点](./extensions/atcoder-virtual-contest/README.md)を参照してください。
+
 コンテストが始まったら、VS Codeのターミナルで次を実行します。
 `abcXXX`は参加するコンテストID（例：`abc471`）に置き換えてください。
 

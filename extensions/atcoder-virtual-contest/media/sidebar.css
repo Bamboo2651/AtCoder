@@ -57,7 +57,8 @@ button.secondary:hover {
   outline-offset: 1px;
 }
 
-#status {
+#status,
+#destination {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
