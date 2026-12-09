@@ -42,6 +42,9 @@ if ($null -eq $taskData) {
 }
 
 $contestId = $contestData.contest.id
+if ($taskData.url -match '^https://atcoder\.jp/contests/(?<contest>[^/]+)/tasks/') {
+    $contestId = $Matches.contest
+}
 $taskId = $taskData.id
 $problemUrl = "https://atcoder.jp/contests/$contestId/tasks/$taskId"
 $submitUrl = "https://atcoder.jp/contests/$contestId/submit?taskScreenName=$taskId"

@@ -1,0 +1,174 @@
+{
+  "contest": {
+    "id": "CS23",
+    "title": "CS23",
+    "url": "https://kenkoooo.com/atcoder/#/contest/show/55cf7180-8cbe-4967-a1d7-06f910966a0c"
+  },
+  "tasks": [
+    {
+      "id": "abc208_a",
+      "label": "01",
+      "title": "A. Rolling Dice",
+      "url": "https://atcoder.jp/contests/abc208/tasks/abc208_a",
+      "directory": {
+        "path": "01_abc208_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc142_b",
+      "label": "02",
+      "title": "B. Roller Coaster",
+      "url": "https://atcoder.jp/contests/abc142/tasks/abc142_b",
+      "directory": {
+        "path": "02_abc142_b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc076_a",
+      "label": "03",
+      "title": "A. Rating Goal",
+      "url": "https://atcoder.jp/contests/abc076/tasks/abc076_a",
+      "directory": {
+        "path": "03_abc076_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc043_a",
+      "label": "04",
+      "title": "A. Children and Candies (ABC Edit)",
+      "url": "https://atcoder.jp/contests/abc043/tasks/abc043_a",
+      "directory": {
+        "path": "04_abc043_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc197_b",
+      "label": "05",
+      "title": "B. Visibility",
+      "url": "https://atcoder.jp/contests/abc197/tasks/abc197_b",
+      "directory": {
+        "path": "05_abc197_b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc054_a",
+      "label": "06",
+      "title": "A. One Card Poker",
+      "url": "https://atcoder.jp/contests/abc054/tasks/abc054_a",
+      "directory": {
+        "path": "06_abc054_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc044_b",
+      "label": "07",
+      "title": "B. Beautiful Strings",
+      "url": "https://atcoder.jp/contests/abc044/tasks/abc044_b",
+      "directory": {
+        "path": "07_abc044_b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc179_c",
+      "label": "08",
+      "title": "C. A x B + C",
+      "url": "https://atcoder.jp/contests/abc179/tasks/abc179_c",
+      "directory": {
+        "path": "08_abc179_c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc079_c",
+      "label": "09",
+      "title": "C. Train Ticket",
+      "url": "https://atcoder.jp/contests/abc079/tasks/abc079_c",
+      "directory": {
+        "path": "09_abc079_c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc133_c",
+      "label": "10",
+      "title": "C. Remainder Minimization 2019",
+      "url": "https://atcoder.jp/contests/abc133/tasks/abc133_c",
+      "directory": {
+        "path": "10_abc133_c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "arc085_a",
+      "label": "11",
+      "title": "C. HSI",
+      "url": "https://atcoder.jp/contests/abc078/tasks/arc085_a",
+      "directory": {
+        "path": "11_arc085_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc189_d",
+      "label": "12",
+      "title": "D. Logical Expression",
+      "url": "https://atcoder.jp/contests/abc189/tasks/abc189_d",
+      "directory": {
+        "path": "12_abc189_d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "arc102_a",
+      "label": "13",
+      "title": "C. Triangular Relationship",
+      "url": "https://atcoder.jp/contests/abc108/tasks/arc102_a",
+      "directory": {
+        "path": "13_arc102_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "abc185_f",
+      "label": "14",
+      "title": "F. Range Xor Query",
+      "url": "https://atcoder.jp/contests/abc185/tasks/abc185_f",
+      "directory": {
+        "path": "14_abc185_f",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "arc064_a",
+      "label": "15",
+      "title": "C. Boxes and Candies",
+      "url": "https://atcoder.jp/contests/abc048/tasks/arc064_a",
+      "directory": {
+        "path": "15_arc064_a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    }
+  ]
+}
