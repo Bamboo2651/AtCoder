@@ -1,0 +1,33 @@
+{
+  "name": "atcoder-virtual-contest",
+  "displayName": "AtCoder Virtual Contest",
+  "description": "VS CodeのサイドバーからAtCoder Problemsのバーチャルコンテストを準備します。",
+  "version": "0.2.1",
+  "publisher": "local-atcoder",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "files": ["extension.js", "media", "README.md"],
+  "categories": ["Other"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "atcoder-virtual-contest", "title": "AtCoder", "icon": "$(symbol-numeric)" }
+      ]
+    },
+    "views": {
+      "atcoder-virtual-contest": [
+        { "id": "atcoderVirtualContest.installer", "name": "バーチャルコンテスト", "type": "webview", "icon": "$(symbol-numeric)" }
+      ]
+    },
+    "commands": [
+      {
+        "command": "atcoderVirtualContest.prepare",
+        "category": "AtCoder",
+        "title": "バーチャルコンテストを準備"
+      }
+    ]
+  }
+}
