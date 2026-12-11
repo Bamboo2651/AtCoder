@@ -28,12 +28,15 @@ if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
 }
 
 $pythonCommand = '"' + $pythonPath + '" -u "' + $sourceFile.FullName + '"'
+# Escape the inner quotes so Windows passes the entire Python command as one -c argument.
+$ojArguments = 'test -N -c "' + $pythonCommand.Replace('"', '\"') + '"'
 
 Push-Location $problemDirectory
 try {
     Write-Host "[AtCoder] Running sample tests for $($sourceFile.FullName)" -ForegroundColor Cyan
-    & $ojPath test -N -c $pythonCommand
-    $testExitCode = $LASTEXITCODE
+    $testProcess = Start-Process -FilePath $ojPath -ArgumentList $ojArguments `
+        -WorkingDirectory $problemDirectory -NoNewWindow -Wait -PassThru
+    $testExitCode = $testProcess.ExitCode
 
     if ($testExitCode -ne 0) {
         Write-Host "[Abort] Test failed. Submission canceled." -ForegroundColor Red
