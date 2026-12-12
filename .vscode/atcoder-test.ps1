@@ -29,6 +29,11 @@ if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
 
 $pythonCommand = '"' + $pythonPath + '" -u "' + $sourceFile.FullName + '"'
 
+# Legacy PowerShell needs escaped quotes to pass them through to oj.
+if ($PSNativeCommandArgumentPassing -notin @("Standard", "Windows")) {
+    $pythonCommand = $pythonCommand.Replace('"', '\"')
+}
+
 Push-Location $problemDirectory
 try {
     Write-Host "[AtCoder] Running sample tests for $($sourceFile.FullName)" -ForegroundColor Cyan
