@@ -1,0 +1,86 @@
+{
+    "contest":  {
+                    "id":  "abc488",
+                    "title":  "AtCoder Beginner Contest 488",
+                    "url":  "https://atcoder.jp/contests/abc488"
+                },
+    "tasks":  [
+                  {
+                      "id":  "abc488_a",
+                      "label":  "A",
+                      "title":  "AB",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_a",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "a",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_b",
+                      "label":  "B",
+                      "title":  "Abstract",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_b",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "b",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_c",
+                      "label":  "C",
+                      "title":  "Swap to Gather 2",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_c",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "c",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_d",
+                      "label":  "D",
+                      "title":  "Moving Rooms",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_d",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "d",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_e",
+                      "label":  "E",
+                      "title":  "High Average Segments",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_e",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "e",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_f",
+                      "label":  "F",
+                      "title":  "Visible Numbers",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_f",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "f",
+                                        "testdir":  "test"
+                                    }
+                  },
+                  {
+                      "id":  "abc488_g",
+                      "label":  "G",
+                      "title":  "Simple Math ?",
+                      "url":  "https://atcoder.jp/contests/abc488/tasks/abc488_g",
+                      "directory":  {
+                                        "submit":  "main.py",
+                                        "path":  "g",
+                                        "testdir":  "test"
+                                    }
+                  }
+              ]
+}
